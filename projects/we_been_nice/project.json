@@ -1,0 +1,1084 @@
+{
+  "project_id": "we_been_nice",
+  "title": "We Been Nice (6-Room Claymation Music Video)",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "total_frames": 4465,
+  "credit_rate_per_sec": 6.5,
+  "max_solo_shot_sec": 6.0,
+  "min_hard_cut_diff": 20.0,
+  "style_bible": "Handcrafted stop-motion claymation miniature matching the attached locked empty set reference plates 1:1 (smooth sculpted matte plasticine clay and painted miniature wood walls, cabinets, and furniture; exact room architecture, colors, and decor preserved strictly from the empty room plates and input video without inventing extra props, plants, wall pictures, or shoes).",
+  "full_audio_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/We Been Nice.mp3",
+  "vocals_audio_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/we_been_nice_vocals.mp3",
+  "blend_file_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/dollhouse_shell.blend",
+  "final_master_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/we_been_nice_happywan_v3_LOCKED_1080p_FINAL.mp4",
+  "characters": {
+    "matthew": {
+      "id": "matthew",
+      "name": "Matthew",
+      "description": "oldest boy in red-and-black buffalo plaid flannel, blue jeans, Santa hat",
+      "front_ref_id": "d88dca3f-9fd5-4c81-8d05-01a4c405cbcb",
+      "back_ref_id": null,
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/06_older_boy_front.png",
+      "temp_state_refs": {},
+      "invariants": [
+        "bright yellow-gold clay sneakers with white rubber soles (NEVER barefoot)",
+        "consistent warm brown clay skin tone"
+      ]
+    },
+    "jessica": {
+      "id": "jessica",
+      "name": "Jessica",
+      "description": "girl in mint holiday dress with red reindeer antlers and twin braids",
+      "front_ref_id": "afac81db-bde6-41cb-8042-aef6425f9a01",
+      "back_ref_id": null,
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/02_girl_front.png",
+      "temp_state_refs": {},
+      "invariants": [
+        "natural white upper teeth visible when singing",
+        "brown sneakers with striped socks"
+      ]
+    },
+    "maxwell": {
+      "id": "maxwell",
+      "name": "Maxwell",
+      "description": "middle boy in red-and-white gingham shirt, red pants, Santa hat",
+      "front_ref_id": "9af40bb9-6107-45d6-888f-7e17bd1d0560",
+      "back_ref_id": null,
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/05_middle_boy_front.png",
+      "temp_state_refs": {},
+      "invariants": [
+        "red-and-white sneakers"
+      ]
+    },
+    "joseph": {
+      "id": "joseph",
+      "name": "Joseph",
+      "description": "toddler boy with curly dark hair in red overalls over green plaid shirt, Santa hat",
+      "front_ref_id": "9437b530-00b2-4173-8d77-b885b515f690",
+      "back_ref_id": null,
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/01_toddler_boy_front.png",
+      "temp_state_refs": {
+        "makeup": "594c3366-ef59-48b4-b03d-37cafbb105b8"
+      },
+      "invariants": [
+        "clean makeup-free face outside Parents Bedroom scene"
+      ]
+    },
+    "dad": {
+      "id": "dad",
+      "name": "Dad",
+      "description": "Black father wearing black glasses, teal polo shirt, blue jeans",
+      "front_ref_id": "23b5ea67-8b56-4f6c-bb53-2e5c397f84bb",
+      "back_ref_id": "b0000000-0000-4000-8000-000000000dad",
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/03_dad_front.png",
+      "temp_state_refs": {},
+      "invariants": [
+        "completely smooth BALD head (ZERO hair, ZERO Santa hat)",
+        "bright brushed-silver claw hammer when fixing shelf"
+      ]
+    },
+    "mom": {
+      "id": "mom",
+      "name": "Mom",
+      "description": "Asian mother with long wavy dark hair, purple floral dress, red reindeer antlers",
+      "front_ref_id": "35adf484-4230-461b-9746-9c32ca3aef6e",
+      "back_ref_id": null,
+      "local_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/sheets_sliced/04_mom_front.png",
+      "temp_state_refs": {},
+      "invariants": [
+        "purple floral dress with red reindeer antlers"
+      ]
+    }
+  },
+  "sets": {
+    "wide_house": {
+      "id": "wide_house",
+      "name": "6-Room Cutaway Christmas Dollhouse Exterior",
+      "plate_ref_id": "7338ca88-dd6c-4e68-92be-769e71a0e6bf",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_01_WIDE_HOUSE_EMPTY.png",
+      "invariants": [
+        "warm wooden attic rafters",
+        "snowy pine trees + snowman",
+        "all 6 rooms locked 1:1 to canonical plates"
+      ],
+      "edge_negatives": [
+        "front snow yard stays completely empty — no kids stepping outside"
+      ]
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "name": "1F Kitchen & Dining Room",
+      "plate_ref_id": "0d70f56e-3db5-4de4-ac80-d1b44230f054",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_02_KITCHEN_EMPTY.png",
+      "invariants": [
+        "white lower cabinets + maple counter",
+        "stainless sink + white fridge",
+        "red pot strictly on stove",
+        "pink curtains + HOME SWEET HOME sign + wreath",
+        "round oak table + TWO RED CHAIRS"
+      ],
+      "edge_negatives": [
+        "far-left Kitchen peek shows ONLY empty oak table edge & red chair — ZERO red pot on table and ZERO Mom at table"
+      ]
+    },
+    "living": {
+      "id": "living",
+      "name": "1F Living Room",
+      "plate_ref_id": "f6d037bd-d921-4723-a4e5-1e6eb871cda6",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_03_LIVING_ROOM_EMPTY.png",
+      "invariants": [
+        "armed blue clay sofa with yellow & red pillows",
+        "woven wicker toy basket by front-left sofa arm",
+        "large framed family portrait on left wall",
+        "clean vertical wood wall behind TV (zero pictures above TV, zero potted plant)",
+        "garland-draped white doorway + light switch on right wall"
+      ],
+      "edge_negatives": [
+        "clean wooden floor with ZERO stray shoes on the floor"
+      ]
+    },
+    "hearth": {
+      "id": "hearth",
+      "name": "1F Hearth Room",
+      "plate_ref_id": "2a860c2a-594d-440c-b66c-1f277392dfe9",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_04_HEARTH_ROOM_EMPTY.png",
+      "invariants": [
+        "olive-striped walls",
+        "brick fireplace with sculpted 3D burning logs + stockings + wreath",
+        "armed red armchair + lamp + bookcase + round left side table",
+        "STRICTLY ZERO second Christmas tree"
+      ],
+      "edge_negatives": []
+    },
+    "bath": {
+      "id": "bath",
+      "name": "2F Bathroom",
+      "plate_ref_id": "969b05d4-dbd0-492d-b601-e85ccb5690e3",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_05_BATHROOM_EMPTY.png",
+      "invariants": [
+        "pink glazed upper wall tile + aqua lower tile",
+        "clawfoot tub + curtain + duck painting",
+        "STRICTLY ONE white porcelain toilet",
+        "light blue vanity + walnut mirror + white right door"
+      ],
+      "edge_negatives": []
+    },
+    "kids_bed": {
+      "id": "kids_bed",
+      "name": "2F Kids Bedroom",
+      "plate_ref_id": "110af4e3-437b-4ac8-8b0e-5055ee28c9a5",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_06_KIDS_BEDROOM_EMPTY.png",
+      "invariants": [
+        "green-striped wallpaper",
+        "wooden bunk bed + angled ladder",
+        "blue curtains + moonlit snowy window",
+        "floor mattress + wooden crib",
+        "strictly ONE glass goldfish bowl with orange goldfish + rocketship art"
+      ],
+      "edge_negatives": []
+    },
+    "parents_bed": {
+      "id": "parents_bed",
+      "name": "2F Parents Bedroom",
+      "plate_ref_id": "a158ddec-d469-4437-ba89-2ced4fb1b671",
+      "local_plate_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v2_masters/locked_house_kit/CANONICAL_07_PARENTS_BEDROOM_EMPTY.png",
+      "invariants": [
+        "warm tan-gold vertical striped walls",
+        "centered snowy mountain painting above bed",
+        "bulb-lit vanity mirror + stool on left",
+        "wooden window on right wall"
+      ],
+      "edge_negatives": []
+    }
+  },
+  "props": {
+    "sleigh_lr": {
+      "id": "sleigh_lr",
+      "name": "Santa Sleigh (3 Reindeer L->R)",
+      "description": "Santa's red-and-gold clay sleigh pulled horizontally in a straight line by ALL THREE brown antlered reindeer with golden sparkle trail.",
+      "room_id": "wide_house",
+      "reveal_sec": 0.0,
+      "end_sec": null,
+      "ref_id": "37acae74-cedc-4a52-948d-dbb5c20bc0f5",
+      "character_temp_state": null
+    },
+    "messy_dishes": {
+      "id": "messy_dishes",
+      "name": "Messy Food-Stained Dishes",
+      "description": "Chaotic pile of food-stained clay plates, bowls, and mugs cluttered across the round oak dining table.",
+      "room_id": "kitchen",
+      "reveal_sec": 69.4,
+      "end_sec": null,
+      "ref_id": null,
+      "character_temp_state": null
+    },
+    "sofa_shoes": {
+      "id": "sofa_shoes",
+      "name": "Red High-Top Sneakers on Sofa",
+      "description": "Strictly ONE single pair of red high-top clay sneakers resting on the blue sofa cushion (ZERO floor shoes).",
+      "room_id": "living",
+      "reveal_sec": 76.0,
+      "end_sec": null,
+      "ref_id": null,
+      "character_temp_state": null
+    },
+    "wet_towels": {
+      "id": "wet_towels",
+      "name": "Crumpled Wet Bath Towels",
+      "description": "Unfolded crumpled wet clay bath towels lying in puddles on the aqua tiled floor in front of the kids.",
+      "room_id": "bath",
+      "reveal_sec": 78.3,
+      "end_sec": null,
+      "ref_id": null,
+      "character_temp_state": null
+    },
+    "oven_ipad": {
+      "id": "oven_ipad",
+      "name": "Cracked Glowing Blue iPad in Open Oven",
+      "description": "Oven door swung wide open revealing a bright glowing cracked blue clay iPad screen inside with rising steam wisps.",
+      "room_id": "kitchen",
+      "reveal_sec": 80.5,
+      "end_sec": 83.0,
+      "ref_id": null,
+      "character_temp_state": null
+    },
+    "joseph_makeup": {
+      "id": "joseph_makeup",
+      "name": "Mom's Makeup on Joseph",
+      "description": "Bold bright red clay lipstick smeared across toddler Joseph's lips with pink/red blush marks on cheeks and forehead.",
+      "room_id": "parents_bed",
+      "reveal_sec": 82.7,
+      "end_sec": 85.2,
+      "ref_id": null,
+      "character_temp_state": {
+        "joseph": "makeup"
+      }
+    },
+    "tv_lights": {
+      "id": "tv_lights",
+      "name": "Christmas Lights Around TV",
+      "description": "Glowing colorful Christmas string lights draped around the dark Living Room TV frame.",
+      "room_id": "living",
+      "reveal_sec": 85.0,
+      "end_sec": null,
+      "ref_id": null,
+      "character_temp_state": null
+    }
+  },
+  "shots": [
+    {
+      "id": "p01_intro_full",
+      "label": "Intro Sleigh + Matthew Wishlist Solo",
+      "f0": 0,
+      "f1": 333,
+      "room_ids": [
+        "wide_house",
+        "living",
+        "kitchen"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 3.5,
+          "rel_end": 10.2,
+          "speakers": [
+            "matthew"
+          ],
+          "lyric": "Dear Santa... it's us. Before you check that list.",
+          "mode": "solo"
+        },
+        {
+          "rel_start": 10.3,
+          "rel_end": 13.9,
+          "speakers": [],
+          "lyric": "",
+          "mode": "silent"
+        }
+      ],
+      "active_prop_ids": [
+        "sleigh_lr"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": true,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p01_intro_full_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p01_intro_full_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p01_intro_full_hw_raw.mp4",
+      "cloud_video_ref_id": "194a0a0d-9a73-49e1-896c-ada81def52b2",
+      "cloud_audio_ref_id": "469b735c-2b07-4b30-8cd2-e015ce6f7236",
+      "cloud_job_id": null,
+      "cut_diff_start": null,
+      "cut_diff_end": null,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": 10.3,
+      "tail_rms_measured": 0.0,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_p01_intro.jpg"
+      }
+    },
+    {
+      "id": "e12_s17_chorus1_open",
+      "label": "Chorus 1 Open (Clean Kitchen Edge)",
+      "f0": 1200,
+      "f1": 1303,
+      "room_ids": [
+        "living",
+        "kitchen",
+        "hearth"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 4.33,
+          "speakers": [
+            "matthew",
+            "jessica",
+            "maxwell",
+            "joseph"
+          ],
+          "lyric": "We been nice! Nice as sugar and spice!",
+          "mode": "ensemble"
+        }
+      ],
+      "active_prop_ids": [],
+      "halos_enabled": true,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": null,
+      "shot_audio_mp3": null,
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/err4_fixes/e12_s17_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 37.1,
+      "cut_diff_end": 37.1,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/claybridge-studio/projects/we_been_nice/qc/e12_s17_chorus1_open_3pt_qc.jpg"
+      }
+    },
+    {
+      "id": "p02_s22_pre_dishes",
+      "label": "Verse 2 Pre-Dishes Silence (4.0s)",
+      "f0": 1666,
+      "f1": 1762,
+      "room_ids": [
+        "kitchen"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "mom",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": "stirs red pot silently"
+        },
+        {
+          "char_id": "dad",
+          "facing": "back",
+          "temp_state": null,
+          "action_note": "hammers wall shelf in back-right corner"
+        }
+      ],
+      "speaker_timeline": [],
+      "active_prop_ids": [
+        "messy_dishes"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": true,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p02_s22_pre_dishes_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p02_s22_pre_dishes_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p02_s22_pre_dishes_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 49.4,
+      "cut_diff_end": 49.4,
+      "audio_rms_measured": 0.0,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "mask_fixed",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Bald Dad composited seamlessly from pre-patch v3_06 (0 cr).",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/err4_fixes/err3_work/qc_err3_bald_dad.jpg"
+      }
+    },
+    {
+      "id": "p03_s23_dishes",
+      "label": "Verse 2: Dirty Dishes -> Wasn't Us!",
+      "f0": 1763,
+      "f1": 1824,
+      "room_ids": [
+        "kitchen"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "mom",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "dad",
+          "facing": "back",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.8,
+          "speakers": [
+            "matthew"
+          ],
+          "lyric": "Dirty dishes on the table?",
+          "mode": "solo"
+        },
+        {
+          "rel_start": 1.85,
+          "rel_end": 2.55,
+          "speakers": [
+            "jessica",
+            "maxwell",
+            "joseph"
+          ],
+          "lyric": "Wasn't us!",
+          "mode": "ensemble"
+        }
+      ],
+      "active_prop_ids": [
+        "messy_dishes"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p03_s23_dishes_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p03_s23_dishes_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p03_s23_dishes_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 49.4,
+      "cut_diff_end": 52.0,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "mask_fixed",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Bald Dad composited seamlessly (0 cr).",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/err4_fixes/err3_work/qc_err3_bald_dad.jpg"
+      }
+    },
+    {
+      "id": "p07_s27_makeup",
+      "label": "Verse 2: Mama's Makeup on Joseph",
+      "f0": 1987,
+      "f1": 2041,
+      "room_ids": [
+        "parents_bed"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": "makeup",
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.5,
+          "speakers": [
+            "matthew"
+          ],
+          "lyric": "Mama's makeup's all on Joseph?",
+          "mode": "solo"
+        },
+        {
+          "rel_start": 1.55,
+          "rel_end": 2.29,
+          "speakers": [
+            "jessica",
+            "maxwell",
+            "joseph"
+          ],
+          "lyric": "Wasn't us!",
+          "mode": "ensemble"
+        }
+      ],
+      "active_prop_ids": [
+        "joseph_makeup"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p07_s27_makeup_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p07_s27_makeup_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p07_s27_makeup_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 45.0,
+      "cut_diff_end": 45.0,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_patches_sheet_1.jpg"
+      }
+    },
+    {
+      "id": "p08_s28_tvlights",
+      "label": "Verse 2: Christmas Lights Around TV (Matthew Solo)",
+      "f0": 2042,
+      "f1": 2094,
+      "room_ids": [
+        "living"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.5,
+          "speakers": [
+            "matthew"
+          ],
+          "lyric": "Christmas lights around the TV?",
+          "mode": "solo"
+        },
+        {
+          "rel_start": 1.55,
+          "rel_end": 2.21,
+          "speakers": [],
+          "lyric": "",
+          "mode": "silent"
+        }
+      ],
+      "active_prop_ids": [
+        "sofa_shoes",
+        "tv_lights"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p08_s28_tvlights_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p08_s28_tvlights_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p08_s28_tvlights_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 45.0,
+      "cut_diff_end": 39.9,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": 1.56,
+      "tail_rms_measured": 0.0,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_patches_sheet_1.jpg"
+      }
+    },
+    {
+      "id": "p09_s29_ok_thatwasus",
+      "label": "Verse 2: Okay... That Was Us (Joseph Solo)",
+      "f0": 2095,
+      "f1": 2148,
+      "room_ids": [
+        "living"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.15,
+          "rel_end": 2.2,
+          "speakers": [
+            "joseph"
+          ],
+          "lyric": "Okay... that was us.",
+          "mode": "solo"
+        }
+      ],
+      "active_prop_ids": [
+        "sofa_shoes",
+        "tv_lights"
+      ],
+      "halos_enabled": false,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p09_s29_ok_thatwasus_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p09_s29_ok_thatwasus_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p09_s29_ok_thatwasus_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 39.9,
+      "cut_diff_end": 41.7,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_patches_sheet_2.jpg"
+      }
+    },
+    {
+      "id": "e4_s36_37_chorus2",
+      "label": "Chorus 2 Living Room (Matthew Yellow Sneakers)",
+      "f0": 2585,
+      "f1": 2733,
+      "room_ids": [
+        "living"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 6.21,
+          "speakers": [
+            "matthew",
+            "jessica",
+            "maxwell",
+            "joseph"
+          ],
+          "lyric": "We been nice! Nice as sugar and spice!",
+          "mode": "ensemble"
+        }
+      ],
+      "active_prop_ids": [
+        "sofa_shoes",
+        "tv_lights"
+      ],
+      "halos_enabled": true,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": null,
+      "shot_audio_mp3": null,
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/err4_fixes/e4_s36_37_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 60.0,
+      "cut_diff_end": 61.2,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/err4_fixes/qc_err124.jpg"
+      }
+    },
+    {
+      "id": "p13_s46_silence",
+      "label": "Bridge Silence Pause (2:18-2:19)",
+      "f0": 3298,
+      "f1": 3343,
+      "room_ids": [
+        "hearth",
+        "living"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [],
+      "active_prop_ids": [],
+      "halos_enabled": false,
+      "is_silent_shot": true,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p13_s46_silence_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p13_s46_silence_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p13_s46_silence_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 56.8,
+      "cut_diff_end": 53.8,
+      "audio_rms_measured": 0.0,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_patches_sheet_2.jpg"
+      }
+    },
+    {
+      "id": "p14_s52_naughty_solo",
+      "label": "Final Chorus: Ain't Nobody Naughty Here (Matthew Solo)",
+      "f0": 3713,
+      "f1": 3767,
+      "room_ids": [
+        "living"
+      ],
+      "visible_chars": [
+        {
+          "char_id": "matthew",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "jessica",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "maxwell",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        },
+        {
+          "char_id": "joseph",
+          "facing": "front",
+          "temp_state": null,
+          "action_note": ""
+        }
+      ],
+      "speaker_timeline": [
+        {
+          "rel_start": 0.0,
+          "rel_end": 1.45,
+          "speakers": [
+            "matthew"
+          ],
+          "lyric": "Ain't nobody naughty here!",
+          "mode": "solo"
+        },
+        {
+          "rel_start": 1.5,
+          "rel_end": 2.29,
+          "speakers": [
+            "jessica",
+            "maxwell",
+            "joseph"
+          ],
+          "lyric": "(no sir!)",
+          "mode": "ensemble"
+        }
+      ],
+      "active_prop_ids": [
+        "sofa_shoes",
+        "tv_lights"
+      ],
+      "halos_enabled": true,
+      "is_silent_shot": false,
+      "is_continuous_camera_move": false,
+      "action_summary": "",
+      "extra_edge_rule": "",
+      "blender_source_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p14_s52_naughty_solo_clean.mp4",
+      "shot_audio_mp3": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p14_s52_naughty_solo_audio.mp3",
+      "ai_output_mp4": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/p14_s52_naughty_solo_hw_raw.mp4",
+      "cloud_video_ref_id": null,
+      "cloud_audio_ref_id": null,
+      "cloud_job_id": null,
+      "cut_diff_start": 25.0,
+      "cut_diff_end": 65.7,
+      "audio_rms_measured": null,
+      "tail_mute_after_sec": null,
+      "tail_rms_measured": null,
+      "qc": {
+        "status": "pass",
+        "lip_sync": "pass",
+        "character_lock": "pass",
+        "set_prop_lock": "pass",
+        "periphery_edges": "pass",
+        "cut_audio_continuity": "pass",
+        "notes": "Verified 10/10 in FINAL_REGRESSION_QC_PROOF.jpg",
+        "qc_sheet_path": "/Users/macminim4/.gemini/antigravity/scratch/dollhouse/happywan_v3_locked/lipsync_patches/qc_patches_sheet_2.jpg"
+      }
+    }
+  ]
+}

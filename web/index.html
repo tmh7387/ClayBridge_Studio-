@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClayBridge Studio — Three.js → Blender → AI Video Pipeline</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131926;
+    --card: #1a2234;
+    --card-hi: #212c42;
+    --border: #2a3650;
+    --text: #e6edf7;
+    --muted: #8fa0bf;
+    --gold: #f5b942;
+    --cyan: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a78bfa;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 15, 23, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    box-shadow: 0 0 12px rgba(245, 185, 66, 0.6);
+  }
+  .brand span.sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .spacer { flex: 1; }
+  select, input, textarea {
+    background: #0e1420;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+  }
+  textarea { resize: vertical; width: 100%; }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card-hi);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.14s ease;
+  }
+  button:hover:not(:disabled) { border-color: var(--cyan); background: #273550; }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  button.primary { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: #38bdf8; }
+  button.primary:hover:not(:disabled) { filter: brightness(1.1); }
+  button.gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0b0f17; border-color: #fbbf24; }
+  button.danger { background: rgba(239, 68, 68, 0.18); border-color: var(--red); color: #fca5a5; }
+  button.sm { padding: 4px 9px; font-size: 12px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .badge.pass { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+  .badge.fail, .badge.blocked { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .badge.warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .badge.pending { background: rgba(143, 160, 191, 0.14); color: var(--muted); border: 1px solid var(--border); }
+  .badge.info { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .badge.mask_fixed { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.45); }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    overflow-x: auto;
+  }
+  nav.tabs button {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 7px 7px 0 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  nav.tabs button.active {
+    color: var(--text);
+    background: var(--bg);
+    border-bottom-color: var(--gold);
+  }
+
+  main { padding: 20px; max-width: 1520px; margin: 0 auto; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Layout helpers */
+  .grid { display: grid; gap: 14px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .split-shot { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 1120px) {
+    .grid-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split-shot { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .grid-4, .grid-7 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .section-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0 10px;
+    gap: 10px;
+  }
+  .section-hdr h2 { margin: 0; font-size: 16px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+  .gate-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gate-card.pass { border-top: 3px solid var(--green); }
+  .gate-card.warn { border-top: 3px solid var(--amber); }
+  .gate-card.fail, .gate-card.blocked { border-top: 3px solid var(--red); }
+  .gate-card.pending { border-top: 3px solid var(--muted); }
+  .gate-num { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .gate-title { font-weight: 700; font-size: 13px; }
+
+  .thumb-box {
+    width: 100%;
+    height: 155px;
+    background: #090d14;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+  .thumb-box.contain img { object-fit: contain; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pill {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #bae6fd;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .pill.gold {
+    background: rgba(245, 185, 66, 0.12);
+    border-color: rgba(245, 185, 66, 0.35);
+    color: #fde68a;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .shot-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: border-color 0.12s;
+  }
+  .shot-item:hover { border-color: var(--cyan); }
+  .shot-item.selected { border-color: var(--gold); background: var(--card-hi); }
+
+  .issue-row {
+    background: #101623;
+    border-left: 3px solid var(--red);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .issue-row.WARNING { border-left-color: var(--amber); }
+
+  pre.code-box {
+    background: #090d14;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    overflow: auto;
+    max-height: 400px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .qc-img-wrap {
+    width: 100%;
+    background: #090d14;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qc-img-wrap img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+
+  .axis-box {
+    background: #0f1522;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .axis-btns { display: flex; gap: 5px; }
+  .axis-btns button { flex: 1; padding: 5px; font-size: 11px; }
+  .axis-btns button.active-pass { background: var(--green); color: #052e16; border-color: var(--green); }
+  .axis-btns button.active-fail { background: var(--red); color: #fff; border-color: var(--red); }
+  .axis-btns button.active-pending { background: #334155; color: #e2e8f0; border-color: #64748b; }
+
+  /* Modal & Lightbox & Toast */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center; z-index: 90; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; width: 100%; max-width: 520px;
+  }
+  #lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 8px; border: 1px solid var(--border); }
+  #toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 100;
+    background: #1e293b; border: 1px solid var(--cyan); color: var(--text);
+    padding: 10px 14px; border-radius: 8px; font-size: 13px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.5); display: none;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <span>ClayBridge Studio</span>
+    <span class="sub">Three.js → Blender → AI Video</span>
+  </div>
+  <select id="projectSelect" title="Active Project"></select>
+  <button id="btnNewProject">+ New Project</button>
+  <button id="btnReimport" title="Reset/re-import verified We Been Nice project">Re-import We Been Nice</button>
+  <div class="spacer"></div>
+  <span id="hdrLintBadge" class="badge pending">LINTER: --</span>
+  <span id="hdrCreditsBadge" class="badge info">0 cr</span>
+  <button id="btnSaveProject" class="primary">Save Project</button>
+</header>
+
+<nav class="tabs" id="tabBar">
+  <button class="active" data-tab="overview">1. Overview & 7-Gates</button>
+  <button data-tab="vault">2. Asset Vault & Invariants</button>
+  <button data-tab="shots">3. Shot Graph & Lip-Sync</button>
+  <button data-tab="linter">4. 8-Rule Linter & Compiler</button>
+  <button data-tab="qc">5. 5-Axis QC & Mask Deck</button>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-pane active">
+    <div class="section-hdr" style="margin-top:0">
+      <h2>7-Gate Production Readiness</h2>
+      <div class="row">
+        <button id="btnRunLintQuick" class="gold">Run 8-Rule Pre-Flight Linter</button>
+        <button id="btnJumpCompiler">Open Prompt Compiler →</button>
+      </div>
+    </div>
+    <div id="gatesGrid" class="grid grid-7"></div>
+
+    <div class="grid grid-2" style="margin-top:18px">
+      <div class="card">
+        <h3>Project Metadata & Paths</h3>
+        <div class="field"><label>Title</label><input id="ovTitle" /></div>
+        <div class="grid grid-3">
+          <div class="field"><label>FPS</label><input id="ovFps" type="number" /></div>
+          <div class="field"><label>Total Frames</label><input id="ovTotalFrames" type="number" /></div>
+          <div class="field"><label>Max Solo Sec</label><input id="ovMaxSolo" type="number" step="0.5" /></div>
+        </div>
+        <div class="field"><label>Full Audio MP3 Path</label><input id="ovFullAudio" class="mono" /></div>
+        <div class="field"><label>Isolated Vocal Stem Path</label><input id="ovVocalsAudio" class="mono" /></div>
+        <div class="field"><label>Blender Master Scene (.blend)</label><input id="ovBlendPath" class="mono" /></div>
+        <div class="field"><label>Final Master Video Path</label><input id="ovMasterPath" class="mono" /></div>
+      </div>
+
+      <div class="card">
+        <h3>Locked Style Bible (Auto-Prepended to Every Shot)</h3>
+        <div class="field">
+          <label>Master Aesthetic & Material Guardrails</label>
+          <textarea id="ovStyleBible" rows="7"></textarea>
+        </div>
+        <div class="grid grid-2">
+          <div class="field"><label>Credit Rate / Sec</label><input id="ovCreditRate" type="number" step="0.5" /></div>
+          <div class="field"><label>Min Hard-Cut Pixel Diff</label><input id="ovMinCutDiff" type="number" step="1" /></div>
+        </div>
+        <p class="muted" style="margin:6px 0 0">
+          Every prompt compiled by ClayBridge automatically prepends this Style Bible, injects locked room plates & character invariants, enforces explicit closed-lip silence rules, and blocks cloud submission if any of the 8 rules fail.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ASSET VAULT -->
+  <section id="tab-vault" class="tab-pane">
+    <div class="section-hdr" style="margin-top:0">
+      <h2>Locked Characters & Immutable Invariants</h2>
+      <button id="btnAddChar" class="primary">+ Add Character</button>
+    </div>
+    <div id="charsGrid" class="grid grid-3"></div>
+
+    <div class="section-hdr">
+      <h2>Canonical Empty Set Plates (Character-Free Ground Truth)</h2>
+      <button id="btnAddSet" class="primary">+ Add Set Plate</button>
+    </div>
+    <div id="setsGrid" class="grid grid-3"></div>
+
+    <div class="section-hdr">
+      <h2>Prop Continuity & Temporary State Timeline</h2>
+      <button id="btnAddProp" class="primary">+ Add Prop Rule</button>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Prop ID</th><th>Name</th><th>Room</th><th>Reveal (s)</th><th>End (s)</th><th>Temp State</th><th>Ref UUID</th><th></th></tr>
+        </thead>
+        <tbody id="propsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: SHOT GRAPH -->
+  <section id="tab-shots" class="tab-pane">
+    <div class="split-shot">
+      <div>
+        <div class="row" style="justify-content:space-between; margin-bottom:10px">
+          <strong>Shots (<span id="shotCountLbl">0</span>)</strong>
+          <button id="btnAddShot" class="primary sm">+ Add Shot</button>
+        </div>
+        <div id="shotList"></div>
+      </div>
+      <div id="shotInspector" class="card">
+        <p class="muted">Select a shot on the left to inspect or edit its blocking, directional character refs, speaker timeline, and verification flags.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: LINTER & COMPILER -->
+  <section id="tab-linter" class="tab-pane">
+    <div class="row" style="justify-content:space-between; margin-bottom:14px">
+      <div>
+        <h2 style="margin:0">8-Rule Pre-Flight Linter & Deterministic Prompt Compiler</h2>
+        <div class="muted" id="lintSummaryText">Click "Run 8-Rule Linter" to validate every shot and unlock Higgsfield Batch JSON export.</div>
+      </div>
+      <div class="row">
+        <button id="btnRunLint" class="gold">Run 8-Rule Linter</button>
+        <button id="btnCopyBatch" class="primary" disabled>Copy Higgsfield Batch JSON</button>
+        <button id="btnDownloadBatch" disabled>Download Batch JSON</button>
+      </div>
+    </div>
+
+    <div id="ruleCardsGrid" class="grid grid-4" style="margin-bottom:16px"></div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Lint Issues (<span id="issueCountLbl">0</span>)</h3>
+        <div id="issuesList"><p class="muted">No lint run yet.</p></div>
+      </div>
+      <div class="card">
+        <h3>
+          <span>Compiled Shot Payload Preview</span>
+          <select id="compiledShotSelect"></select>
+        </h3>
+        <div class="field">
+          <label>Deterministic Compiled Prompt</label>
+          <pre id="compiledPromptBox" class="code-box" style="max-height:220px"></pre>
+        </div>
+        <div class="field">
+          <label>Compiled medias[] References</label>
+          <pre id="compiledMediasBox" class="code-box" style="max-height:160px"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: QC & MASK DECK -->
+  <section id="tab-qc" class="tab-pane">
+    <div class="row" style="justify-content:space-between; margin-bottom:12px">
+      <div class="row">
+        <strong>Inspect Shot:</strong>
+        <select id="qcShotSelect"></select>
+        <button id="btnGenQcSheet" class="gold">Generate Fresh 3-Point + Edge QC Sheet</button>
+      </div>
+      <div class="row">
+        <span id="qcStatusBadge" class="badge pending">PENDING</span>
+        <button id="btnSaveQc" class="primary">Save 5-Axis QC Verdict</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>
+        <span>3-Point (Start / Mid / Tail) + Periphery Edge Crop Contact Sheet</span>
+        <span class="muted">Click image to inspect full resolution</span>
+      </h3>
+      <div class="qc-img-wrap" id="qcSheetBox">
+        <span class="muted">No QC sheet generated yet for this shot. Click "Generate Fresh 3-Point + Edge QC Sheet".</span>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>"What Right Looks Like" 5-Axis Rubric</h3>
+        <div id="qcAxesGrid" class="grid grid-2"></div>
+        <div class="field" style="margin-top:12px">
+          <label>Overall Shot QC Status</label>
+          <select id="qcOverallStatus">
+            <option value="pending">Pending</option>
+            <option value="pass">Pass (Ship It)</option>
+            <option value="mask_fixed">Mask Fixed (0-Credit Surgical Repair)</option>
+            <option value="fail">Fail (Needs Patch / Re-Run)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>QC Review Notes</label>
+          <textarea id="qcNotes" rows="3" placeholder="Record exact frame findings, lip-sync accuracy, or periphery checks..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>0-Credit Surgical Feathered Mask-Fix</h3>
+        <p class="muted" style="margin-top:0">
+          Fix localized background defects (e.g., character hair drift or stray edge prop) by compositing an elliptical luminance-matched feathered patch from a pixel-aligned donor clip — preserving 100% of foreground lip-sync.
+        </p>
+        <div class="field"><label>Target Video Path (needs repair)</label><input id="mfTarget" class="mono" /></div>
+        <div class="field"><label>Donor Video Path (clean background)</label><input id="mfDonor" class="mono" /></div>
+        <div class="field"><label>Output Repaired Video Path</label><input id="mfOut" class="mono" /></div>
+        <div class="grid grid-3">
+          <div class="field"><label>Start Frame</label><input id="mfF0" type="number" value="0" /></div>
+          <div class="field"><label>End Frame</label><input id="mfF1" type="number" value="48" /></div>
+          <div class="field"><label>Feather Blur</label><input id="mfBlur" type="number" value="16" /></div>
+        </div>
+        <div class="grid grid-3">
+          <div class="field"><label>CX Start / End</label><div class="row"><input id="mfCx0" type="number" value="1420" style="width:76px" /><input id="mfCx1" type="number" value="1420" style="width:76px" /></div></div>
+          <div class="field"><label>CY Start / End</label><div class="row"><input id="mfCy0" type="number" value="380" style="width:76px" /><input id="mfCy1" type="number" value="380" style="width:76px" /></div></div>
+          <div class="field"><label>RX / RY</label><div class="row"><input id="mfRx" type="number" value="110" style="width:70px" /><input id="mfRy" type="number" value="120" style="width:70px" /></div></div>
+        </div>
+        <button id="btnRunMaskFix" class="gold">Run 0-Credit Mask-Fix Composite</button>
+        <div id="mfResult" class="muted mono" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- New Project Modal -->
+<div class="modal-backdrop" id="newProjModal">
+  <div class="modal">
+    <h3 style="margin-top:0">Create New ClayBridge Project</h3>
+    <div class="field"><label>Project Title</label><input id="npTitle" placeholder="e.g. Holiday Clay Short #2" /></div>
+    <div class="field"><label>Project Slug ID (optional)</label><input id="npId" placeholder="holiday_clay_2" class="mono" /></div>
+    <div class="grid grid-2">
+      <div class="field"><label>FPS</label><input id="npFps" type="number" value="24" /></div>
+      <div class="field"><label>Total Frames</label><input id="npFrames" type="number" value="2400" /></div>
+    </div>
+    <div class="row" style="justify-content:flex-end; margin-top:14px">
+      <button id="btnCancelNewProj">Cancel</button>
+      <button id="btnConfirmNewProj" class="primary">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="modal-backdrop" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Preview" />
+</div>
+
+<div id="toast"></div>
+
+<script>
+const RULES_META = [
+  ["RULE_NO_UNPROMPTED_SPEAKERS", "1. No Unprompted Speakers", "Every shot must declare silent or exact active speakers + CLOSED-LIP guards."],
+  ["RULE_DIRECTIONAL_CHAR_REFS", "2. Directional Char Refs", "Back-facing characters never receive front_ref_id (zero cloning)."],
+  ["RULE_INVARIANTS_INJECTED", "3. Invariants Injected", "Locked empty room plates + character invariants in every prompt."],
+  ["RULE_PROP_STATE_CONTINUITY", "4. Prop State Continuity", "No premature reveals; temporary states (makeup) never leak past end_sec."],
+  ["RULE_DURATION_SOLO_CAP", "5. Solo Shot Cap (<=6s)", "Blocks long multi-switch solo clips that lose lip-sync lock."],
+  ["RULE_AUDIO_SILENCE_VERIFY", "6. Audio Silence Verify", "Silent shots & muted tails must verify RMS < 0.0001."],
+  ["RULE_HARD_CUT_BOUNDARY", "7. Hard-Cut Boundaries", "Blocks mid-zoom/pan splices (pixel diff < 20)."],
+  ["RULE_ZERO_TEXT_IN_AI", "8. Zero Text in AI", "Every AI video prompt forbids captions/subtitles/watermarks."],
+];
+
+const QC_AXES = [
+  ["lip_sync", "1. Lip-Sync & Speaker Lock"],
+  ["character_lock", "2. Character Lock (Hair/Shoes)"],
+  ["set_prop_lock", "3. Set & Prop Lock"],
+  ["periphery_edges", "4. Periphery Edge Hygiene"],
+  ["cut_audio_continuity", "5. Cut & Audio Continuity"],
+];
+
+let state = {
+  projects: [],
+  project: null,
+  gates: [],
+  lintReport: null,
+  higgsfieldBatch: null,
+  selectedShotId: null,
+  qcShotId: null,
+};
+
+function toast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.borderColor = isErr ? "var(--red)" : "var(--cyan)";
+  el.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3400);
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json" },
+    ...opts,
+  });
+  if (!res.ok) {
+    let msg = res.statusText;
+    try { const j = await res.json(); msg = j.detail || JSON.stringify(j); } catch {}
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+async function loadProjectList(selectId = null) {
+  state.projects = await api("/api/projects");
+  const sel = document.getElementById("projectSelect");
+  sel.innerHTML = state.projects.map(p =>
+    `<option value="${esc(p.project_id)}">${esc(p.title)} (${p.shot_count} shots)</option>`
+  ).join("");
+  const targetId = selectId || (state.project && state.project.project_id) || (state.projects[0] && state.projects[0].project_id);
+  if (targetId) {
+    sel.value = targetId;
+    await loadProject(targetId);
+  }
+}
+
+async function loadProject(pid) {
+  const data = await api(`/api/projects/${encodeURIComponent(pid)}`);
+  state.project = data.project;
+  state.gates = data.gates;
+  state.selectedShotId = (state.project.shots[0] && state.project.shots[0].id) || null;
+  state.qcShotId = state.selectedShotId;
+  renderAll();
+  await runLinter(false);
+}
+
+async function saveProject() {
+  if (!state.project) return;
+  syncOverviewInputs();
+  const data = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}`, {
+    method: "PUT",
+    body: JSON.stringify(state.project),
+  });
+  state.project = data.project;
+  state.gates = data.gates;
+  renderAll();
+  await runLinter(false);
+  toast("Project saved & re-linted.");
+}
+
+async function runLinter(showToast = true) {
+  if (!state.project) return;
+  const data = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/lint`, {
+    method: "POST",
+    body: JSON.stringify({}),
+  });
+  state.lintReport = data.report;
+  state.higgsfieldBatch = data.higgsfield_batch;
+  state.gates = data.gates;
+  renderHeaderBadges();
+  renderGates();
+  renderLinterTab();
+  if (showToast) {
+    toast(state.lintReport.passed ? "Linter PASSED — Batch Export Unlocked!" : `Linter BLOCKED: ${state.lintReport.error_count} error(s) found.`, !state.lintReport.passed);
+  }
+}
+
+function renderAll() {
+  renderHeaderBadges();
+  renderGates();
+  renderOverview();
+  renderVault();
+  renderShotsTab();
+  renderLinterTab();
+  renderQcTab();
+}
+
+function renderHeaderBadges() {
+  const rep = state.lintReport;
+  const lb = document.getElementById("hdrLintBadge");
+  const cb = document.getElementById("hdrCreditsBadge");
+  if (!rep) {
+    lb.className = "badge pending"; lb.textContent = "LINTER: --";
+    cb.textContent = "0 cr";
+    return;
+  }
+  lb.className = "badge " + (rep.passed ? "pass" : "fail");
+  lb.textContent = rep.passed ? `PASS (${rep.warning_count} warn)` : `BLOCKED (${rep.error_count} err)`;
+  cb.textContent = `~${rep.estimated_total_credits} cr`;
+}
+
+function renderGates() {
+  const g = document.getElementById("gatesGrid");
+  g.innerHTML = (state.gates || []).map(item => `
+    <div class="gate-card ${esc(item.status)}">
+      <div class="row" style="justify-content:space-between">
+        <span class="gate-num">GATE ${item.gate}</span>
+        <span class="badge ${esc(item.status)}">${esc(item.status)}</span>
+      </div>
+      <div class="gate-title">${esc(item.name)}</div>
+      <div class="muted">${esc(item.detail)}</div>
+    </div>
+  `).join("");
+}
+
+function renderOverview() {
+  const p = state.project;
+  if (!p) return;
+  document.getElementById("ovTitle").value = p.title || "";
+  document.getElementById("ovFps").value = p.fps || 24;
+  document.getElementById("ovTotalFrames").value = p.total_frames || 0;
+  document.getElementById("ovMaxSolo").value = p.max_solo_shot_sec || 6.0;
+  document.getElementById("ovFullAudio").value = p.full_audio_path || "";
+  document.getElementById("ovVocalsAudio").value = p.vocals_audio_path || "";
+  document.getElementById("ovBlendPath").value = p.blend_file_path || "";
+  document.getElementById("ovMasterPath").value = p.final_master_path || "";
+  document.getElementById("ovStyleBible").value = p.style_bible || "";
+  document.getElementById("ovCreditRate").value = p.credit_rate_per_sec || 6.5;
+  document.getElementById("ovMinCutDiff").value = p.min_hard_cut_diff || 20.0;
+}
+
+function syncOverviewInputs() {
+  const p = state.project;
+  if (!p) return;
+  p.title = document.getElementById("ovTitle").value.trim() || p.project_id;
+  p.fps = parseInt(document.getElementById("ovFps").value, 10) || 24;
+  p.total_frames = parseInt(document.getElementById("ovTotalFrames").value, 10) || 2400;
+  p.max_solo_shot_sec = parseFloat(document.getElementById("ovMaxSolo").value) || 6.0;
+  p.full_audio_path = document.getElementById("ovFullAudio").value.trim() || null;
+  p.vocals_audio_path = document.getElementById("ovVocalsAudio").value.trim() || null;
+  p.blend_file_path = document.getElementById("ovBlendPath").value.trim() || null;
+  p.final_master_path = document.getElementById("ovMasterPath").value.trim() || null;
+  p.style_bible = document.getElementById("ovStyleBible").value.trim();
+  p.credit_rate_per_sec = parseFloat(document.getElementById("ovCreditRate").value) || 6.5;
+  p.min_hard_cut_diff = parseFloat(document.getElementById("ovMinCutDiff").value) || 20.0;
+}
+
+function renderVault() {
+  const p = state.project;
+  if (!p) return;
+
+  // Characters
+  const cg = document.getElementById("charsGrid");
+  cg.innerHTML = Object.values(p.characters).map(c => {
+    const imgUrl = c.local_sheet_path ? `/api/media?path=${encodeURIComponent(c.local_sheet_path)}` : "";
+    return `
+      <div class="card">
+        <h3>
+          <span>${esc(c.name)} <span class="muted mono">(${esc(c.id)})</span></span>
+          <button class="danger sm" onclick="deleteChar('${esc(c.id)}')">Delete</button>
+        </h3>
+        <div class="thumb-box contain">
+          ${imgUrl ? `<img src="${imgUrl}" onclick="openLightbox('${imgUrl}')" onerror="this.parentElement.innerHTML='<span class=muted>No local preview</span>'" />` : `<span class="muted">No local sheet path</span>`}
+        </div>
+        <div class="field"><label>Description</label><input value="${esc(c.description)}" onchange="updateCharField('${esc(c.id)}','description',this.value)" /></div>
+        <div class="field"><label>Front Ref UUID</label><input class="mono" value="${esc(c.front_ref_id || '')}" onchange="updateCharField('${esc(c.id)}','front_ref_id',this.value||null)" /></div>
+        <div class="field"><label>Back Ref UUID (prevents cloning)</label><input class="mono" value="${esc(c.back_ref_id || '')}" onchange="updateCharField('${esc(c.id)}','back_ref_id',this.value||null)" /></div>
+        <div class="field"><label>Invariants (semicolon-separated)</label><input value="${esc((c.invariants||[]).join('; '))}" onchange="updateCharList('${esc(c.id)}','invariants',this.value)" /></div>
+        <div class="pill-list">${(c.invariants||[]).map(i => `<span class="pill gold">${esc(i)}</span>`).join("")}</div>
+      </div>
+    `;
+  }).join("") || `<div class="muted">No characters registered yet. Click "+ Add Character".</div>`;
+
+  // Sets
+  const sg = document.getElementById("setsGrid");
+  sg.innerHTML = Object.values(p.sets).map(s => {
+    const imgUrl = s.local_plate_path ? `/api/media?path=${encodeURIComponent(s.local_plate_path)}` : "";
+    return `
+      <div class="card">
+        <h3>
+          <span>${esc(s.name)} <span class="muted mono">(${esc(s.id)})</span></span>
+          <button class="danger sm" onclick="deleteSet('${esc(s.id)}')">Delete</button>
+        </h3>
+        <div class="thumb-box">
+          ${imgUrl ? `<img src="${imgUrl}" onclick="openLightbox('${imgUrl}')" onerror="this.parentElement.innerHTML='<span class=muted>No local preview</span>'" />` : `<span class="muted">No local plate path</span>`}
+        </div>
+        <div class="field"><label>Canonical Empty Plate Ref UUID</label><input class="mono" value="${esc(s.plate_ref_id || '')}" onchange="updateSetField('${esc(s.id)}','plate_ref_id',this.value||null)" /></div>
+        <div class="field"><label>Set Invariants (semicolon-separated)</label><input value="${esc((s.invariants||[]).join('; '))}" onchange="updateSetList('${esc(s.id)}','invariants',this.value)" /></div>
+        <div class="field"><label>Periphery Edge Negatives (semicolon-separated)</label><input value="${esc((s.edge_negatives||[]).join('; '))}" onchange="updateSetList('${esc(s.id)}','edge_negatives',this.value)" /></div>
+        <div class="pill-list">${(s.invariants||[]).map(i => `<span class="pill">${esc(i)}</span>`).join("")}</div>
+      </div>
+    `;
+  }).join("") || `<div class="muted">No set plates registered yet.</div>`;
+
+  // Props
+  const pt = document.getElementById("propsTbody");
+  pt.innerHTML = Object.values(p.props).map(pr => `
+    <tr>
+      <td class="mono">${esc(pr.id)}</td>
+      <td><strong>${esc(pr.name)}</strong><div class="muted">${esc(pr.description)}</div></td>
+      <td class="mono">${esc(pr.room_id)}</td>
+      <td>${pr.reveal_sec}s</td>
+      <td>${pr.end_sec == null ? 'Lingers' : pr.end_sec + 's'}</td>
+      <td class="mono">${pr.character_temp_state ? esc(JSON.stringify(pr.character_temp_state)) : '—'}</td>
+      <td class="mono">${esc(pr.ref_id || '—')}</td>
+      <td><button class="danger sm" onclick="deleteProp('${esc(pr.id)}')">×</button></td>
+    </tr>
+  `).join("") || `<tr><td colspan="8" class="muted">No prop rules yet.</td></tr>`;
+}
+
+window.updateCharField = (id, k, v) => { state.project.characters[id][k] = v; };
+window.updateCharList = (id, k, v) => { state.project.characters[id][k] = v.split(";").map(x=>x.trim()).filter(Boolean); renderVault(); };
+window.deleteChar = (id) => { delete state.project.characters[id]; renderVault(); };
+window.updateSetField = (id, k, v) => { state.project.sets[id][k] = v; };
+window.updateSetList = (id, k, v) => { state.project.sets[id][k] = v.split(";").map(x=>x.trim()).filter(Boolean); renderVault(); };
+window.deleteSet = (id) => { delete state.project.sets[id]; renderVault(); };
+window.deleteProp = (id) => { delete state.project.props[id]; renderVault(); };
+
+function renderShotsTab() {
+  const p = state.project;
+  if (!p) return;
+  document.getElementById("shotCountLbl").textContent = p.shots.length;
+  const list = document.getElementById("shotList");
+  list.innerHTML = p.shots.map(s => {
+    const dur = ((s.f1 - s.f0 + 1) / (p.fps || 24)).toFixed(2);
+    const sel = s.id === state.selectedShotId ? "selected" : "";
+    const modeTag = s.is_silent_shot ? "SILENT" : (s.speaker_timeline.some(t => t.mode === "solo") ? "SOLO" : "ENSEMBLE");
+    return `
+      <div class="shot-item ${sel}" onclick="selectShot('${esc(s.id)}')">
+        <div class="row" style="justify-content:space-between">
+          <strong class="mono">${esc(s.id)}</strong>
+          <span class="badge ${esc(s.qc.status)}">${esc(s.qc.status)}</span>
+        </div>
+        <div style="margin:3px 0">${esc(s.label)}</div>
+        <div class="row muted mono">
+          <span>f ${s.f0}-${s.f1} (${dur}s)</span>
+          <span>•</span>
+          <span>${modeTag}</span>
+          <span>•</span>
+          <span>${esc(s.room_ids.join(","))}</span>
+        </div>
+      </div>
+    `;
+  }).join("") || `<p class="muted">No shots yet.</p>`;
+
+  renderShotInspector();
+}
+
+window.selectShot = (id) => { state.selectedShotId = id; renderShotsTab(); };
+
+function renderShotInspector() {
+  const p = state.project;
+  const box = document.getElementById("shotInspector");
+  const s = p && p.shots.find(x => x.id === state.selectedShotId);
+  if (!s) {
+    box.innerHTML = `<p class="muted">Select a shot to inspect.</p>`;
+    return;
+  }
+  const dur = ((s.f1 - s.f0 + 1) / (p.fps || 24)).toFixed(2);
+  const charOpts = Object.values(p.characters).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+
+  box.innerHTML = `
+    <h3>
+      <span>Shot Inspector: <span class="mono">${esc(s.id)}</span> (${dur}s)</span>
+      <div class="row">
+        <button class="sm" onclick="shotAudioTruth('${esc(s.id)}')">Slice & Verify Audio</button>
+        <button class="sm" onclick="shotDetectCuts('${esc(s.id)}')">Verify Hard Cuts</button>
+        <button class="danger sm" onclick="deleteShot('${esc(s.id)}')">Delete Shot</button>
+      </div>
+    </h3>
+    <div class="grid grid-3">
+      <div class="field"><label>Label</label><input value="${esc(s.label)}" onchange="updShot('label',this.value)" /></div>
+      <div class="field"><label>Start Frame (f0)</label><input type="number" value="${s.f0}" onchange="updShot('f0',+this.value)" /></div>
+      <div class="field"><label>End Frame (f1)</label><input type="number" value="${s.f1}" onchange="updShot('f1',+this.value)" /></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="field"><label>Room Plate IDs (comma-sep)</label><input class="mono" value="${esc(s.room_ids.join(', '))}" onchange="updShotList('room_ids',this.value)" /></div>
+      <div class="field"><label>Active Prop IDs (comma-sep)</label><input class="mono" value="${esc(s.active_prop_ids.join(', '))}" onchange="updShotList('active_prop_ids',this.value)" /></div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <label class="row"><input type="checkbox" ${s.is_silent_shot?'checked':''} onchange="updShot('is_silent_shot',this.checked)" /> Strict Silent Shot</label>
+      <label class="row"><input type="checkbox" ${s.halos_enabled?'checked':''} onchange="updShot('halos_enabled',this.checked)" /> Kids Halos ON</label>
+      <label class="row"><input type="checkbox" ${s.is_continuous_camera_move?'checked':''} onchange="updShot('is_continuous_camera_move',this.checked)" /> Continuous Camera Move</label>
+      <span class="muted mono">Cut Diffs: start=${s.cut_diff_start ?? '—'} end=${s.cut_diff_end ?? '—'} | Audio RMS=${s.audio_rms_measured ?? '—'}</span>
+    </div>
+
+    <div class="section-hdr" style="margin-top:8px">
+      <strong style="font-size:13px">Visible Characters & Directional Ref Control</strong>
+      <button class="sm" onclick="addVisChar()">+ Add Character</button>
+    </div>
+    <div style="margin-bottom:12px">
+      ${s.visible_chars.map((vc, idx) => `
+        <div class="row" style="margin-bottom:6px; background:#0f1522; padding:6px 8px; border-radius:6px">
+          <select onchange="updVisChar(${idx},'char_id',this.value)">${Object.values(p.characters).map(c => `<option value="${esc(c.id)}" ${c.id===vc.char_id?'selected':''}>${esc(c.name)}</option>`).join("")}</select>
+          <select onchange="updVisChar(${idx},'facing',this.value)">
+            <option value="front" ${vc.facing==='front'?'selected':''}>front</option>
+            <option value="back" ${vc.facing==='back'?'selected':''}>back (uses back_ref_id)</option>
+            <option value="profile" ${vc.facing==='profile'?'selected':''}>profile</option>
+          </select>
+          <input placeholder="temp_state (e.g. makeup)" value="${esc(vc.temp_state||'')}" style="width:150px" onchange="updVisChar(${idx},'temp_state',this.value||null)" />
+          <input placeholder="action note" value="${esc(vc.action_note||'')}" style="flex:1" onchange="updVisChar(${idx},'action_note',this.value)" />
+          <button class="danger sm" onclick="delVisChar(${idx})">×</button>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="section-hdr" style="margin-top:8px">
+      <strong style="font-size:13px">Speaker Timeline (Lip-Sync Ground Truth)</strong>
+      <button class="sm" onclick="addTurn()">+ Add Speaker Turn</button>
+    </div>
+    <div>
+      ${s.speaker_timeline.map((t, idx) => `
+        <div class="row" style="margin-bottom:6px; background:#0f1522; padding:6px 8px; border-radius:6px">
+          <input type="number" step="0.05" value="${t.rel_start}" style="width:70px" title="Start (s)" onchange="updTurn(${idx},'rel_start',+this.value)" />
+          <span class="muted">to</span>
+          <input type="number" step="0.05" value="${t.rel_end}" style="width:70px" title="End (s)" onchange="updTurn(${idx},'rel_end',+this.value)" />
+          <select onchange="updTurn(${idx},'mode',this.value)">
+            <option value="solo" ${t.mode==='solo'?'selected':''}>solo</option>
+            <option value="ensemble" ${t.mode==='ensemble'?'selected':''}>ensemble</option>
+            <option value="silent" ${t.mode==='silent'?'selected':''}>silent</option>
+          </select>
+          <input class="mono" placeholder="speakers (comma char_ids)" value="${esc(t.speakers.join(', '))}" style="width:170px" onchange="updTurnSpeakers(${idx},this.value)" />
+          <input placeholder="lyric" value="${esc(t.lyric||'')}" style="flex:1" onchange="updTurn(${idx},'lyric',this.value)" />
+          <button class="danger sm" onclick="delTurn(${idx})">×</button>
+        </div>
+      `).join("") || `<p class="muted">No speaker turns (required unless Strict Silent Shot is checked).</p>`}
+    </div>
+  `;
+}
+
+function getSelectedShot() { return state.project.shots.find(x => x.id === state.selectedShotId); }
+window.updShot = (k, v) => { getSelectedShot()[k] = v; renderShotsTab(); };
+window.updShotList = (k, v) => { getSelectedShot()[k] = v.split(",").map(x=>x.trim()).filter(Boolean); };
+window.addVisChar = () => {
+  const firstId = Object.keys(state.project.characters)[0] || "char1";
+  getSelectedShot().visible_chars.push({ char_id: firstId, facing: "front", temp_state: null, action_note: "" });
+  renderShotInspector();
+};
+window.updVisChar = (idx, k, v) => { getSelectedShot().visible_chars[idx][k] = v; };
+window.delVisChar = (idx) => { getSelectedShot().visible_chars.splice(idx, 1); renderShotInspector(); };
+window.addTurn = () => {
+  getSelectedShot().speaker_timeline.push({ rel_start: 0.0, rel_end: 2.0, speakers: [], lyric: "", mode: "solo" });
+  renderShotInspector();
+};
+window.updTurn = (idx, k, v) => { getSelectedShot().speaker_timeline[idx][k] = v; };
+window.updTurnSpeakers = (idx, v) => { getSelectedShot().speaker_timeline[idx].speakers = v.split(",").map(x=>x.trim()).filter(Boolean); };
+window.delTurn = (idx) => { getSelectedShot().speaker_timeline.splice(idx, 1); renderShotInspector(); };
+window.deleteShot = (id) => {
+  state.project.shots = state.project.shots.filter(x => x.id !== id);
+  state.selectedShotId = (state.project.shots[0] && state.project.shots[0].id) || null;
+  renderShotsTab();
+};
+window.shotAudioTruth = async (sid) => {
+  try {
+    await saveProject();
+    const res = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/shots/${encodeURIComponent(sid)}/audio-truth`, { method: "POST" });
+    toast(`Audio verified: RMS=${res.audio_rms_measured}`);
+    await loadProject(state.project.project_id);
+    state.selectedShotId = sid; renderShotsTab();
+  } catch (e) { toast(e.message, true); }
+};
+window.shotDetectCuts = async (sid) => {
+  try {
+    await saveProject();
+    const res = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/shots/${encodeURIComponent(sid)}/detect-cuts`, { method: "POST", body: JSON.stringify({}) });
+    toast(`Cut diffs: start=${res.cut_diff_start}, end=${res.cut_diff_end}`);
+    await loadProject(state.project.project_id);
+    state.selectedShotId = sid; renderShotsTab();
+  } catch (e) { toast(e.message, true); }
+};
+
+function renderLinterTab() {
+  const rep = state.lintReport;
+  const rg = document.getElementById("ruleCardsGrid");
+  const issues = rep ? rep.issues : [];
+
+  rg.innerHTML = RULES_META.map(([rid, title, desc]) => {
+    const errs = issues.filter(i => i.rule_id === rid && i.severity === "ERROR").length;
+    const warns = issues.filter(i => i.rule_id === rid && i.severity === "WARNING").length;
+    const st = !rep ? "pending" : (errs > 0 ? "fail" : (warns > 0 ? "warn" : "pass"));
+    const lbl = !rep ? "--" : (errs > 0 ? `${errs} ERR` : (warns > 0 ? `${warns} WARN` : "PASS"));
+    return `
+      <div class="gate-card ${st}">
+        <div class="row" style="justify-content:space-between">
+          <strong style="font-size:12px">${esc(title)}</strong>
+          <span class="badge ${st}">${lbl}</span>
+        </div>
+        <div class="muted">${esc(desc)}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("btnCopyBatch").disabled = !(rep && rep.passed && state.higgsfieldBatch);
+  document.getElementById("btnDownloadBatch").disabled = !(rep && rep.passed && state.higgsfieldBatch);
+
+  if (!rep) return;
+  document.getElementById("lintSummaryText").textContent =
+    `${rep.total_shots} shots | ${rep.total_duration_sec}s | ~${rep.estimated_total_credits} credits | ${rep.error_count} errors, ${rep.warning_count} warnings`;
+  document.getElementById("issueCountLbl").textContent = issues.length;
+
+  const il = document.getElementById("issuesList");
+  il.innerHTML = issues.map(i => `
+    <div class="issue-row ${esc(i.severity)}">
+      <div class="row" style="justify-content:space-between">
+        <strong class="mono">${esc(i.rule_id)} ${i.shot_id ? `• ${esc(i.shot_id)}` : ""}</strong>
+        <span class="badge ${i.severity==='ERROR'?'fail':'warn'}">${esc(i.severity)}</span>
+      </div>
+      <div style="margin:4px 0">${esc(i.message)}</div>
+      <div class="muted">Fix: ${esc(i.fix_hint)}</div>
+    </div>
+  `).join("") || `<p class="badge pass">All 8 Pre-Flight Rules Passed — Zero Issues!</p>`;
+
+  const csel = document.getElementById("compiledShotSelect");
+  csel.innerHTML = rep.compiled_payloads.map(c =>
+    `<option value="${esc(c.shot_id)}">${esc(c.shot_id)} (${c.duration_sec}s • ${c.estimated_credits} cr)</option>`
+  ).join("");
+  showCompiledShot();
+}
+
+function showCompiledShot() {
+  const rep = state.lintReport;
+  if (!rep || !rep.compiled_payloads.length) return;
+  const sid = document.getElementById("compiledShotSelect").value || rep.compiled_payloads[0].shot_id;
+  const item = rep.compiled_payloads.find(c => c.shot_id === sid) || rep.compiled_payloads[0];
+  document.getElementById("compiledPromptBox").textContent = item.prompt;
+  document.getElementById("compiledMediasBox").textContent = JSON.stringify(item.medias, null, 2);
+}
+
+function renderQcTab() {
+  const p = state.project;
+  if (!p) return;
+  const sel = document.getElementById("qcShotSelect");
+  sel.innerHTML = p.shots.map(s => `<option value="${esc(s.id)}">${esc(s.id)} — ${esc(s.label)} [${s.qc.status}]</option>`).join("");
+  if (state.qcShotId && p.shots.some(s => s.id === state.qcShotId)) sel.value = state.qcShotId;
+  else if (p.shots[0]) { state.qcShotId = p.shots[0].id; sel.value = state.qcShotId; }
+
+  const s = p.shots.find(x => x.id === state.qcShotId);
+  if (!s) return;
+
+  const badge = document.getElementById("qcStatusBadge");
+  badge.className = "badge " + s.qc.status;
+  badge.textContent = s.qc.status.toUpperCase();
+  document.getElementById("qcOverallStatus").value = s.qc.status;
+  document.getElementById("qcNotes").value = s.qc.notes || "";
+
+  const box = document.getElementById("qcSheetBox");
+  if (s.qc.qc_sheet_path) {
+    const url = `/api/media?path=${encodeURIComponent(s.qc.qc_sheet_path)}&t=${Date.now()}`;
+    box.innerHTML = `<img src="${url}" onclick="openLightbox('${url}')" alt="3-Point QC Sheet" />`;
+  } else {
+    box.innerHTML = `<span class="muted">No QC sheet attached yet. Click "Generate Fresh 3-Point + Edge QC Sheet".</span>`;
+  }
+
+  document.getElementById("qcAxesGrid").innerHTML = QC_AXES.map(([key, label]) => {
+    const cur = s.qc[key] || "pending";
+    return `
+      <div class="axis-box">
+        <strong style="font-size:12px">${esc(label)}</strong>
+        <div class="axis-btns">
+          <button class="${cur==='pass'?'active-pass':''}" onclick="setQcAxis('${key}','pass')">PASS</button>
+          <button class="${cur==='fail'?'active-fail':''}" onclick="setQcAxis('${key}','fail')">FAIL</button>
+          <button class="${cur==='pending'?'active-pending':''}" onclick="setQcAxis('${key}','pending')">PENDING</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (s.ai_output_mp4) document.getElementById("mfTarget").value = s.ai_output_mp4;
+}
+
+window.setQcAxis = (key, val) => {
+  const s = state.project.shots.find(x => x.id === state.qcShotId);
+  if (!s) return;
+  s.qc[key] = val;
+  const vals = QC_AXES.map(([k]) => s.qc[k]);
+  if (vals.includes("fail")) s.qc.status = "fail";
+  else if (vals.every(v => v === "pass") && s.qc.status === "pending") s.qc.status = "pass";
+  renderQcTab();
+};
+
+// Tab switching
+document.querySelectorAll("#tabBar button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#tabBar button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("projectSelect").addEventListener("change", e => loadProject(e.target.value));
+document.getElementById("btnSaveProject").addEventListener("click", saveProject);
+document.getElementById("btnRunLint").addEventListener("click", () => runLinter(true));
+document.getElementById("btnRunLintQuick").addEventListener("click", () => runLinter(true));
+document.getElementById("btnJumpCompiler").addEventListener("click", () => document.querySelector('#tabBar button[data-tab="linter"]').click());
+document.getElementById("compiledShotSelect").addEventListener("change", showCompiledShot);
+
+document.getElementById("btnReimport").addEventListener("click", async () => {
+  try {
+    await api("/api/projects/import-dollhouse", { method: "POST" });
+    await loadProjectList("we_been_nice");
+    toast("Re-imported verified 'We Been Nice' project.");
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById("btnNewProject").addEventListener("click", () => {
+  document.getElementById("newProjModal").classList.add("open");
+});
+document.getElementById("btnCancelNewProj").addEventListener("click", () => {
+  document.getElementById("newProjModal").classList.remove("open");
+});
+document.getElementById("btnConfirmNewProj").addEventListener("click", async () => {
+  try {
+    const res = await api("/api/projects", {
+      method: "POST",
+      body: JSON.stringify({
+        title: document.getElementById("npTitle").value.trim() || "New Clay Project",
+        project_id: document.getElementById("npId").value.trim(),
+        fps: parseInt(document.getElementById("npFps").value, 10) || 24,
+        total_frames: parseInt(document.getElementById("npFrames").value, 10) || 2400,
+      }),
+    });
+    document.getElementById("newProjModal").classList.remove("open");
+    await loadProjectList(res.project.project_id);
+    toast(`Created project '${res.project.project_id}'`);
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById("btnAddChar").addEventListener("click", () => {
+  const id = prompt("New character slug ID (e.g. santa):", "hero");
+  if (!id) return;
+  state.project.characters[id] = { id, name: id.toUpperCase(), description: "Clay figure description", front_ref_id: null, back_ref_id: null, local_sheet_path: null, temp_state_refs: {}, invariants: [] };
+  renderVault();
+});
+document.getElementById("btnAddSet").addEventListener("click", () => {
+  const id = prompt("New empty set plate slug ID (e.g. workshop):", "room_1");
+  if (!id) return;
+  state.project.sets[id] = { id, name: id.toUpperCase(), plate_ref_id: null, local_plate_path: null, invariants: [], edge_negatives: [] };
+  renderVault();
+});
+document.getElementById("btnAddProp").addEventListener("click", () => {
+  const id = prompt("New prop slug ID (e.g. magic_key):", "prop_1");
+  if (!id) return;
+  const room_id = Object.keys(state.project.sets)[0] || "room_1";
+  state.project.props[id] = { id, name: id, description: "Prop visual rule", room_id, reveal_sec: 0.0, end_sec: null, ref_id: null, character_temp_state: null };
+  renderVault();
+});
+document.getElementById("btnAddShot").addEventListener("click", () => {
+  const n = state.project.shots.length + 1;
+  const id = `shot_${String(n).padStart(2, "0")}`;
+  const room = Object.keys(state.project.sets)[0];
+  state.project.shots.push({
+    id, label: `New Shot ${n}`, f0: 0, f1: 72,
+    room_ids: room ? [room] : [], visible_chars: [], speaker_timeline: [],
+    active_prop_ids: [], halos_enabled: false, is_silent_shot: true, is_continuous_camera_move: false,
+    action_summary: "", extra_edge_rule: "",
+    qc: { status: "pending", lip_sync: "pending", character_lock: "pending", set_prop_lock: "pending", periphery_edges: "pending", cut_audio_continuity: "pending", notes: "", qc_sheet_path: null },
+  });
+  state.selectedShotId = id;
+  renderShotsTab();
+});
+
+document.getElementById("btnCopyBatch").addEventListener("click", async () => {
+  if (!state.higgsfieldBatch) return;
+  await navigator.clipboard.writeText(JSON.stringify(state.higgsfieldBatch, null, 2));
+  toast("Verified Higgsfield Batch JSON copied to clipboard!");
+});
+document.getElementById("btnDownloadBatch").addEventListener("click", () => {
+  if (!state.higgsfieldBatch) return;
+  const blob = new Blob([JSON.stringify(state.higgsfieldBatch, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${state.project.project_id}_higgsfield_batch.json`;
+  a.click();
+});
+
+document.getElementById("qcShotSelect").addEventListener("change", e => {
+  state.qcShotId = e.target.value;
+  renderQcTab();
+});
+document.getElementById("btnGenQcSheet").addEventListener("click", async () => {
+  try {
+    const sid = state.qcShotId;
+    toast("Generating 3-Point + Periphery-Edge QC Sheet...");
+    const res = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/shots/${encodeURIComponent(sid)}/qc-sheet`, { method: "POST" });
+    const s = state.project.shots.find(x => x.id === sid);
+    if (s) s.qc.qc_sheet_path = res.qc_sheet_path;
+    renderQcTab();
+    toast("3-Point + Edge-Crop QC Sheet ready!");
+  } catch (e) { toast(e.message, true); }
+});
+document.getElementById("btnSaveQc").addEventListener("click", async () => {
+  try {
+    const sid = state.qcShotId;
+    const s = state.project.shots.find(x => x.id === sid);
+    s.qc.status = document.getElementById("qcOverallStatus").value;
+    s.qc.notes = document.getElementById("qcNotes").value;
+    const res = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/shots/${encodeURIComponent(sid)}/qc`, {
+      method: "PUT",
+      body: JSON.stringify(s.qc),
+    });
+    state.gates = res.gates;
+    renderGates();
+    renderShotsTab();
+    renderQcTab();
+    toast(`Saved QC verdict (${s.qc.status}) for ${sid}.`);
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById("btnRunMaskFix").addEventListener("click", async () => {
+  try {
+    document.getElementById("mfResult").textContent = "Compositing feathered luminance-matched patch...";
+    const res = await api(`/api/projects/${encodeURIComponent(state.project.project_id)}/mask-fix`, {
+      method: "POST",
+      body: JSON.stringify({
+        target_video_path: document.getElementById("mfTarget").value.trim(),
+        donor_video_path: document.getElementById("mfDonor").value.trim(),
+        out_video_path: document.getElementById("mfOut").value.trim(),
+        start_frame: +document.getElementById("mfF0").value,
+        end_frame: +document.getElementById("mfF1").value,
+        cx_start: +document.getElementById("mfCx0").value,
+        cy_start: +document.getElementById("mfCy0").value,
+        cx_end: +document.getElementById("mfCx1").value,
+        cy_end: +document.getElementById("mfCy1").value,
+        rx: +document.getElementById("mfRx").value,
+        ry: +document.getElementById("mfRy").value,
+        blur: +document.getElementById("mfBlur").value,
+      }),
+    });
+    document.getElementById("mfResult").textContent = `Done! ${res.out_video_path} (${res.output_info.frames} frames, tb=${res.output_info.time_base})`;
+    toast("0-Credit Mask-Fix completed!");
+  } catch (e) {
+    document.getElementById("mfResult").textContent = "Error: " + e.message;
+    toast(e.message, true);
+  }
+});
+
+loadProjectList();
+</script>
+</body>
+</html>

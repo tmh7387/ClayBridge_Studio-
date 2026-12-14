@@ -1,0 +1,9 @@
+[project]
+name = "claybridge-studio"
+version = "1.0.0"
+description = "Three.js -> Blender -> AI Video production pipeline tool, 8-rule pre-flight linter, and 5-axis QC studio"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,32 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Secrets & environment files (none required by default, guarded for safety)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.json
+
+# Generated runtime project outputs (keep project.json configs tracked)
+projects/*/qc/
+projects/*/audio/
+projects/*/higgsfield_batch_*.json
+projects/*/*.mp4
+projects/*/*.mp3
+projects/*/*.jpg
+projects/*/*.png
