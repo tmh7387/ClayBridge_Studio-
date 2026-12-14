@@ -24,7 +24,20 @@ from .schemas import ProjectConfig, ShotQCResult
 STUDIO_ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_ROOT = STUDIO_ROOT / "projects"
 WEB_INDEX = STUDIO_ROOT / "web" / "index.html"
-ALLOWED_MEDIA_ROOT = Path("/Users/macminim4/.gemini/antigravity/scratch").resolve()
+ALLOWED_MEDIA_ROOTS = [
+    STUDIO_ROOT.resolve(),
+    Path("/Users/macminim4/.gemini/antigravity/scratch").resolve(),
+]
+
+
+def _is_under_allowed_root(path: Path) -> bool:
+    for root in ALLOWED_MEDIA_ROOTS:
+        try:
+            path.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
 ALLOWED_MEDIA_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".mp3"}
 
 
@@ -374,13 +387,13 @@ def run_mask_fix(project_id: str, req: MaskFixRequest) -> Dict[str, Any]:
     _get_project_or_404(project_id)
     for label, p in [("target_video_path", req.target_video_path), ("donor_video_path", req.donor_video_path)]:
         resolved = Path(p).resolve()
-        if not str(resolved).startswith(str(ALLOWED_MEDIA_ROOT)):
-            raise HTTPException(status_code=403, detail=f"{label} must be inside {ALLOWED_MEDIA_ROOT}")
+        if not _is_under_allowed_root(resolved):
+            raise HTTPException(status_code=403, detail=f"{label} outside allowed project roots")
         if not resolved.exists():
             raise HTTPException(status_code=400, detail=f"{label} does not exist: {p}")
     out_resolved = Path(req.out_video_path).resolve()
-    if not str(out_resolved).startswith(str(ALLOWED_MEDIA_ROOT)):
-        raise HTTPException(status_code=403, detail=f"out_video_path must be inside {ALLOWED_MEDIA_ROOT}")
+    if not _is_under_allowed_root(out_resolved):
+        raise HTTPException(status_code=403, detail="out_video_path outside allowed project roots")
 
     info = apply_feathered_mask_fix(
         target_video_path=req.target_video_path,
@@ -405,11 +418,9 @@ def serve_local_media(path: str = Query(..., description="Absolute path under al
         resolved = Path(path).resolve()
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid media path")
-    # Strict path traversal check
-    try:
-        resolved.relative_to(ALLOWED_MEDIA_ROOT)
-    except ValueError:
-        raise HTTPException(status_code=403, detail="Access denied: path outside allowed scratch directory")
+    # Strict path traversal check across allowed roots
+    if not _is_under_allowed_root(resolved):
+        raise HTTPException(status_code=403, detail="Access denied: path outside allowed project directories")
     if resolved.suffix.lower() not in ALLOWED_MEDIA_EXTS:
         raise HTTPException(status_code=403, detail="Unsupported media file extension")
     if not resolved.exists() or not resolved.is_file():

@@ -10,14 +10,14 @@ ClayBridge eliminates guesswork for both human directors and AI agents by enforc
 
 ### 1. Launch the Local Web Studio UI (`http://127.0.0.1:8787`)
 ```bash
-cd /Users/macminim4/.gemini/antigravity/scratch/claybridge-studio
+cd /Users/macminim4/app_dev/ClayBridge_Studio
 ./start_studio.sh
 ```
 Open **http://127.0.0.1:8787** in your browser. The verified **We Been Nice** project is pre-loaded automatically so you can browse real characters, canonical empty set plates, shots, 8-rule linter outputs, compiled Higgsfield prompts, and 3-point + edge-crop QC sheets right away.
 
 ### 2. CLI Commands (For Human & AI Agent Automation)
 ```bash
-cd /Users/macminim4/.gemini/antigravity/scratch/claybridge-studio
+cd /Users/macminim4/app_dev/ClayBridge_Studio
 
 # Run the 8-Rule Pre-Flight Linter (exits non-zero if ANY ERROR exists)
 ./.venv/bin/python -m claybridge.cli lint we_been_nice
@@ -57,6 +57,6 @@ cd /Users/macminim4/.gemini/antigravity/scratch/claybridge-studio
 
 ## Running Tests
 ```bash
-cd /Users/macminim4/.gemini/antigravity/scratch/claybridge-studio
+cd /Users/macminim4/app_dev/ClayBridge_Studio
 ./.venv/bin/pytest -v
 ```
